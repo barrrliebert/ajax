@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAH CORP</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes gradient-x {
+        0% {
+            background-position: 0% 50%;
+        }
+        25% {
+            background-position: 50% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        75% {
+            background-position: 50% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+        }
+
+        .animate-gradient-x {
+        animation: gradient-x 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        background-size: 200% 100%;
+        /* Menyesuaikan transition hanya untuk filter dan transform */
+        transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .animate-gradient-x:hover {
+        filter: brightness(1.3) saturate(1.2);
+        animation-duration: 2s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            color: #A1CDFF;
+            background: #00040F;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        body {
+            overflow-x: hidden;
+            /* Hide horizontal scrollbar */
+        }
+
+        #scrollToTopBtn {
+            transform: translateY(20px);
+            transition: all 0.3s ease-in-out;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes float-arrow {
+            0% {
+                transform: translateY(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-5px) scale(1.1);
+            }
+
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 5px #00ffff20;
+            }
+            50% {
+                box-shadow: 0 0 20px #00ffff90;
+            }
+            100% {
+                box-shadow: 0 0 5px #00ffff20;
+            }
+        }
+
+        .animate-float-arrow {
+            animation: float-arrow 2s ease-in-out infinite;
+        }
+
+        #scrollToTopBtn:hover {
+            transform: translateY(0) scale(1.1);
+            animation: none;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        #scrollToTopBtn:hover svg {
+            animation: float-arrow 1s ease-in-out infinite;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+</head>
+
+<body class="bg-gradient-to-b from-[#000B29] to-[#00040F] min-h-screen">
+    <header class="sm:px-6 md:px-12 lg:px-20 py-3 relative">
+        <!-- Ellipse image for header -->
+        <img src="./assets/Ellipse.png" alt="Background ellipse" class="absolute top-0 right-0 -z-10 w-1/2 h-auto">
+
+        <nav class="bg-transparent px-4 lg:px-6 py-2.5" data-aos="fade-down" data-aos-duration="1000">
+            <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+                <a href="/" class="flex items-center" data-aos="fade-right" data-aos-delay="200">
+                    <span class="self-center text-xl font-bold whitespace-nowrap text-white"><span
+                            class="text-[#008CFF]">AJAH</span> CORP</span>
+                </a>
+
+                <!-- Hamburger button untuk mobile -->
+                <button data-collapse-toggle="mobile-menu-2" type="button"
+                    class="inline-flex items-center p-2 ml-1 text-sm text-white rounded-lg lg:hidden focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all duration-300 hover:text-[#00ffff] hover:drop-shadow-[0_0_10px_#00ffff]"
+                    aria-controls="mobile-menu-2" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+
+                <!-- Menu navigation -->
+                <div class="hidden w-full lg:flex lg:w-auto" id="mobile-menu-2" data-aos="fade-left"
+                    data-aos-delay="400">
+                    <ul class="flex flex-col mt-4 lg:flex-row lg:space-x-4 lg:mt-0">
+                        <li>
+                            <a href="#home"
+                                class="block py-2 px-4 text-white transition-all duration-300 hover:text-[#00ffff] hover:drop-shadow-[0_0_10px_#00ffff]">
+                                HOME
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services"
+                                class="block py-2 px-4 text-white transition-all duration-300 hover:text-[#00ffff] hover:drop-shadow-[0_0_10px_#00ffff]">
+                                SERVICES
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#about"
+                                class="block py-2 px-4 text-white transition-all duration-300 hover:text-[#00ffff] hover:drop-shadow-[0_0_10px_#00ffff]">
+                                ABOUT US
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contact"
+                                class="block py-2 px-4 text-white transition-all duration-300 hover:text-[#00ffff] hover:drop-shadow-[0_0_10px_#00ffff]">
+                                CONTACT US
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="bg-transparent sm:px-6 md:px-12 lg:px-20 relative">
+        <!-- Ellipse image for section -->
+        <img src="./assets/Ellipse.png" alt="Background ellipse" class="absolute top-0 right-0 -z-10">
+
+        <div class="grid py-4 px-4 mx-auto max-w-screen-xl lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
+            <div class="place-self-center mr-auto lg:col-span-7">
+                <div class="w-3/4 md:w-1/2 mb-4 p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-2xl"
+                    data-aos="fade-right" data-aos-delay="200">
+                    <div
+                        class="px-4 md:px-8 py-1 rounded-xl bg-gradient-to-b from-[#000B29] to-[#00040F] flex justify-center">
+                        <span class="whitespace-nowrap text-white font-semibold text-sm md:text-base">
+                            ANYTHING AND EVERYTHING
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Header -->
+                <div class="flex items-stretch max-w-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex flex-col">
+                        <span class="text-4xl font-bold text-white md:text-5xl xl:text-6xl">CONNECT</span>
+                        <span
+                            class="whitespace-nowrap text-4xl font-bold bg-gradient-to-b from-[#4099FF] to-[#0033B2] text-transparent bg-clip-text md:text-5xl xl:text-6xl">
+                            THE GALAXY
+                        </span>
+                    </div>
+                    <div class="ml-4">
+                        <div
+                            class="aspect-square h-full p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-full flex items-center justify-center">
+                            <div
+                                class="w-full h-full p-2 rounded-full bg-gradient-to-b from-[#000B29] to-[#00040F] flex flex-col items-center justify-center">
+                                <div class="flex items-center whitespace-nowrap">
+                                    <span
+                                        class="lg:text-xl font-bold bg-gradient-to-b from-[#4099FF] to-[#0033B2] bg-clip-text text-transparent mr-2">
+                                        Get
+                                    </span>
+                                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.18051 13.8368C8.38365 14.0343 8.62097 14.1311 8.89248 14.1273C9.16304 14.1235 9.39707 14.0201 9.59458 13.8169L11.8253 11.5226L11.8432 12.7953C11.8468 13.0545 11.9502 13.2829 12.1534 13.4804C12.3565 13.6779 12.5877 13.7749 12.847 13.7712C13.1062 13.7676 13.3346 13.6642 13.5321 13.461C13.7296 13.2579 13.8265 13.0267 13.8229 12.7674L13.7712 9.09086C13.7692 8.94945 13.7411 8.82303 13.6867 8.71158C13.6319 8.60062 13.5566 8.49867 13.4611 8.40572C13.3655 8.31277 13.2614 8.24045 13.149 8.18876C13.036 8.13754 12.9089 8.11293 12.7675 8.11491L9.09088 8.16658C8.83163 8.17022 8.60325 8.27361 8.40574 8.47676C8.20822 8.6799 8.11129 8.91109 8.11493 9.17034C8.11858 9.42959 8.22197 9.65797 8.42511 9.85548C8.62825 10.053 8.85945 10.1499 9.1187 10.1463L10.3914 10.1284L8.16064 12.4227C7.96312 12.6259 7.86651 12.8629 7.87079 13.134C7.87413 13.405 7.97737 13.6393 8.18051 13.8368ZM3.9979 18.1386C3.00609 17.1743 2.25713 16.0797 1.75102 14.855C1.24445 13.6306 0.982225 12.3822 0.96434 11.1095C0.946456 9.83682 1.1735 8.58145 1.64547 7.34339C2.11696 6.10486 2.83486 4.98969 3.79919 3.99788C4.76351 3.00607 5.85807 2.25711 7.08286 1.751C8.30717 1.24443 9.55566 0.982206 10.8283 0.964322C12.101 0.946438 13.3566 1.17324 14.5951 1.64473C15.8332 2.1167 16.9481 2.83485 17.9399 3.79917C18.9317 4.76349 19.6809 5.85781 20.1875 7.08212C20.6936 8.30691 20.9556 9.55564 20.9735 10.8283C20.9914 12.101 20.7643 13.3563 20.2924 14.5944C19.8209 15.8329 19.103 16.9481 18.1386 17.9399C17.1743 18.9317 16.0798 19.6807 14.855 20.1868C13.6307 20.6934 12.3822 20.9556 11.1095 20.9735C9.83684 20.9914 8.58147 20.7643 7.34341 20.2923C6.10488 19.8209 4.98971 19.1029 3.9979 18.1386Z"
+                                            fill="#4979D1" />
+                                    </svg>
+                                </div>
+                                <span
+                                    class="lg:text-xl font-bold bg-gradient-to-b from-[#4099FF] to-[#0033B2] bg-clip-text text-transparent">
+                                    Started
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-2" data-aos="fade-up" data-aos-delay="600">
+                    <span class="text-xl font-bold text-white md:text-4xl xl:text-5xl">WITH OUR TECHNOLOGY</span>
+                </div>
+
+                <p class="mt-6 max-w-2xl font-bold text-gray-300 lg:mb-8 md:text-sm lg:text-lg" data-aos="fade-up"
+                    data-aos-delay="800">
+                    Our experts use advanced methods to identify the best tech solutions,
+                    focusing on web development, AI, IoT, networking, hardware and server management.
+                </p>
+            </div>
+
+            <div class="hidden lg:mt-0 lg:col-span-5 lg:flex lg:ml-14" data-aos="fade-left" data-aos-delay="1000">
+                <img src="./assets/hand.png" alt="mockup" class="animate-float">
+            </div>
+
+            <!-- Stats -->
+            <div class="col-span-12 mt-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Secure stat -->
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="p-1 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] p-6 rounded-lg">
+                                <img src="./assets/locked-1.png" alt="Security icon" class="w-12 h-12">
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                100%</p>
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                SECURE</p>
+                        </div>
+                    </div>
+
+                    <!-- Online stat -->
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="p-1 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] p-6 rounded-lg">
+                                <img src="./assets/database-1.png" alt="Database icon" class="w-12 h-12">
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                24/7</p>
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                ONLINE</p>
+                        </div>
+                    </div>
+
+                    <!-- Projects stat -->
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="600">
+                        <div class="p-1 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] p-6 rounded-lg">
+                                <img src="./assets/data-1.png" alt="Data icon" class="w-12 h-12">
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                100+</p>
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                PROJECTS</p>
+                        </div>
+                    </div>
+
+                    <!-- CHIP stat -->
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="800">
+                        <div class="p-1 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] p-6 rounded-lg">
+                                <img src="./assets/chip-1.png" alt="Chip icon" class="w-12 h-12">
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                BUILD</p>
+                            <p
+                                class="text-lg md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent">
+                                EVERYTHING</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-transparent px-4 sm:px-6 md:px-12 lg:px-20 relative">
+        <!-- Ellipse image for section -->
+        <img src="./assets/ellipse-1.png" alt="Background ellipse" class="absolute top-0 left-0 -z-10">
+
+        <div class="py-8 mx-auto max-w-screen-xl lg:py-16">
+            <!-- garis gradient -->
+            <div class="w-full h-[2px] md:h-[3px] mb-6 md:mb-8 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x"
+                data-aos="fade-right" data-aos-duration="1000"></div>
+
+            <h2 class="mb-6 md:mb-8 text-2xl md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent tracking-tight leading-tight text-center lg:mb-16 md:text-5xl"
+                data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">OUR SERVICES</h2>
+
+            <!-- Grid container untuk services -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-28 max-w-xl md:max-w-none mx-auto lg:px-10">
+                <!-- Service 1 -->
+                <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                        <div
+                            class="flex items-start md:items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                            <!-- Image -->
+                            <div
+                                class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32 self-start md:self-center">
+                                <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                    <img src="./assets/binary-code.png" alt=""
+                                        class="w-full h-full rounded-lg object-cover" />
+                                </div>
+                            </div>
+                            <div class="min-w-0 cursor-pointer">
+                                <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight">WEB DEVELOPMENT
+                                </h3>
+                                <p
+                                    class="service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                    <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                        <div
+                            class="flex items-start md:items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                            <!-- Image -->
+                            <div
+                                class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32 self-start md:self-center">
+                                <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                    <img src="./assets/cloud-computing.png" alt=""
+                                        class="w-full h-full rounded-lg object-cover" />
+                                </div>
+                            </div>
+                            <div class="min-w-0 cursor-pointer">
+                                <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight truncate">
+                                    TELECOMMUNICATION</h3>
+                                <p
+                                    class="service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
+                    <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                        <div
+                            class="flex items-start md:items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                            <!-- Image -->
+                            <div
+                                class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32 self-start md:self-center">
+                                <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                    <img src="./assets/tree.png" alt="" class="w-full h-full rounded-lg object-cover" />
+                                </div>
+                            </div>
+                            <div class="min-w-0 cursor-pointer">
+                                <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight">INTERNET OF
+                                    THINGS</h3>
+                                <p
+                                    class="service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="1000">
+                    <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                        <div
+                            class="flex items-start md:items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                            <!-- Image -->
+                            <div
+                                class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32 self-start md:self-center">
+                                <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                    <img src="./assets/cloud-computing-1.png" alt=""
+                                        class="w-full h-full rounded-lg object-cover" />
+                                </div>
+                            </div>
+                            <div class="min-w-0 cursor-pointer">
+                                <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight">AI INTEGRATION
+                                </h3>
+                                <p
+                                    class="service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-transparent px-4 sm:px-6 md:px-12 lg:px-20 relative">
+        <!-- Ellipse image for section -->
+        <img src="./assets/Ellipse.png" alt="Background ellipse" class="absolute top-0 right-0 -z-10">
+
+        <div class="py-8 mx-auto max-w-screen-xl lg:py-16">
+            <!-- garis gradient -->
+            <div class="w-full h-[2px] md:h-[3px] mb-6 md:mb-8 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x"
+                data-aos="fade-right" data-aos-duration="1000"></div>
+
+            <h2 class="mb-6 md:mb-8 text-2xl md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent tracking-tight leading-tight text-center lg:mb-16 md:text-5xl"
+                data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">ABOUT US</h2>
+
+            <!-- Container for both sections -->
+            <div class="space-y-4 md:space-y-10 lg:px-10">
+                <!-- Top container - Single service -->
+                <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                        <div
+                            class="flex flex-col md:flex-row items-center md:items-start gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                            <div class="flex flex-col max-w-full md:max-w-[40%] lg:max-w-[45%]">
+                                <!-- Gambar -->
+                                <div
+                                    class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0">
+                                    <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                        <img src="./assets/pngwing.com.png" alt=""
+                                            class="w-full h-full rounded-lg object-cover" />
+                                    </div>
+                                </div>
+                                <!-- Button -->
+                                <div
+                                    class="mt-4 p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg w-full group hover:shadow-[0_0_15px_#00ffff]">
+                                    <button
+                                        class="w-full px-6 py-3 bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg cursor-pointer">
+                                        <span
+                                            class="text-base md:text-lg font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent transition-all duration-300 group-hover:text-[#00ffff]">
+                                            FIND US NOW
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight text-center">OUR
+                                    LOCATION</h3>
+                                <p
+                                    class="lg:p-4 service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300 text-left">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom container - Two services grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                    <!-- Service 3 -->
+                    <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                        <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div
+                                class="flex items-start md:items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                                <div
+                                    class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32 self-start md:self-center">
+                                    <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                        <img src="./assets/creative.png" alt=""
+                                            class="w-full h-full rounded-lg object-cover" />
+                                    </div>
+                                </div>
+                                <div class="min-w-0 cursor-pointer">
+                                    <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight">OUR MISSION
+                                    </h3>
+                                    <p
+                                        class="service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                        incididunt ut labore et dolore magna aliqua.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
+                        <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div
+                                class="flex items-start md:items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                                <div
+                                    class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32 self-start md:self-center">
+                                    <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                        <img src="./assets/target.png" alt=""
+                                            class="w-full h-full rounded-lg object-cover" />
+                                    </div>
+                                </div>
+                                <div class="min-w-0 cursor-pointer">
+                                    <h3 class="text-base md:text-2xl font-bold text-gray-300 leading-tight">OUR MISSION
+                                    </h3>
+                                    <p
+                                        class="service-text mt-1 md:mt-2 text-xs md:text-base text-gray-300 line-clamp-4 hover:line-clamp-none md:line-clamp-none transition-all duration-300">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                        incididunt ut labore et dolore magna aliqua.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-transparent px-4 sm:px-6 md:px-12 lg:px-20">
+        <div class="py-8 mx-auto max-w-screen-xl lg:py-16">
+            <!-- garis gradient -->
+            <div class="w-full h-[2px] md:h-[3px] mb-6 md:mb-8 bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x"
+                data-aos="fade-right" data-aos-duration="1000"></div>
+            <h2 class="mb-6 md:mb-8 text-2xl md:text-3xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent tracking-tight leading-tight text-center lg:mb-16 md:text-5xl"
+                data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">CONTACT US</h2>
+
+            <!-- Container for both sections -->
+            <div class="space-y-4 md:space-y-10 lg:px-10">
+                <!-- Bottom container - Two services grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 order-2 md:order-1">
+                    <!-- Service 1 - Instagram -->
+                    <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                        <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div
+                                class="flex items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                                <div
+                                    class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32">
+                                    <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                        <img src="./assets/contact.png" alt=""
+                                            class="w-full h-full rounded-lg object-cover" />
+                                    </div>
+                                </div>
+                                <div class="min-w-0 flex flex-col gap-4 flex-1">
+                                    <h1
+                                        class="text-xl md:text-2xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent text-center">
+                                        Instagram</h1>
+                                    <!-- Button -->
+                                    <a href="https://instagram.com/yourusername" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <div
+                                            class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg w-full group hover:shadow-[0_0_15px_#00ffff]">
+                                            <button
+                                                class="w-full px-6 py-2 bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg cursor-pointer">
+                                                <span
+                                                    class="text-base font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent transition-all duration-300 group-hover:text-[#00ffff]">
+                                                    FOLLOW ME
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 - Linkedin -->
+                    <div class="relative isolate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                        <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                            <div
+                                class="flex items-center gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-4 rounded-lg">
+                                <div
+                                    class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0 w-24 md:w-32">
+                                    <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                        <img src="./assets/contact.png" alt=""
+                                            class="w-full h-full rounded-lg object-cover" />
+                                    </div>
+                                </div>
+                                <div class="min-w-0 flex flex-col gap-4 flex-1">
+                                    <h1
+                                        class="text-xl md:text-2xl font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent text-center">
+                                        Linkedin</h1>
+                                    <!-- Button -->
+                                    <a href="https://linkedin.com/in/yourusername" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <div
+                                            class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg w-full group hover:shadow-[0_0_15px_#00ffff]">
+                                            <button
+                                                class="w-full px-6 py-2 bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg cursor-pointer">
+                                                <span
+                                                    class="text-base font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent transition-all duration-300 group-hover:text-[#00ffff]">
+                                                    FOLLOW ME
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top container - Contact Form -->
+                <div class="relative isolate order-1 md:order-2" data-aos="fade-up" data-aos-duration="1000"
+                    data-aos-delay="800">
+                    <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg">
+                        <div
+                            class="flex flex-col md:flex-row items-center md:items-start gap-4 bg-gradient-to-b from-[#000B29] to-[#00040F] p-8 rounded-lg">
+                            <!-- Gambar -->
+                            <div class="hidden md:flex flex-col max-w-full md:max-w-[40%] lg:max-w-[45%]">
+                                <div
+                                    class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg shrink-0">
+                                    <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg p-4">
+                                        <img src="./assets/mail-inbox.png" alt=""
+                                            class="w-full h-full rounded-lg object-cover" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Form -->
+                            <div class="min-w-0 flex-1 flex flex-col">
+                                <form class="space-y-4 flex flex-col h-full" action="mailto:youremail@example.com"
+                                    method="post" enctype="text/plain">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <input type="text" name="firstName" placeholder="First Name"
+                                            class="w-full px-4 py-2 rounded-lg bg-[#000B29] border border-[#0077FF] text-gray-300 placeholder:font-bold focus:outline-none focus:ring-2 focus:ring-[#00ffff]">
+                                        <input type="text" name="lastName" placeholder="Last Name"
+                                            class="w-full px-4 py-2 rounded-lg bg-[#000B29] border border-[#0077FF] text-gray-300 placeholder:font-bold focus:outline-none focus:ring-2 focus:ring-[#00ffff]">
+                                    </div>
+                                    <textarea name="message" rows="4" placeholder="Your Messages..."
+                                        class="w-full h-14 px-4 py-2 rounded-lg bg-[#000B29] border border-[#0077FF] text-gray-300 placeholder:font-bold focus:outline-none focus:ring-2 focus:ring-[#00ffff] resize-none"></textarea>
+                                    <!-- Button -->
+                                    <div
+                                        class="p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-lg w-full group hover:shadow-[0_0_15px_#00ffff]">
+                                        <button type="submit"
+                                            class="w-full px-6 py-3 bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-lg cursor-pointer">
+                                            <span
+                                                class="text-base md:text-lg font-bold bg-gradient-to-b from-[#A1CDFF] to-[#0048FF] bg-clip-text text-transparent transition-all duration-300 group-hover:text-[#00ffff]">
+                                                LET'S TALK
+                                            </span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="p-4 sm:p-6 sm:mx-6 md:mx-4 lg:mx-10 mb-4 relative">
+        <div class="p-[4px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-2xl"
+            data-aos="fade-up" data-aos-duration="1000">
+            <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] rounded-2xl p-8">
+                <div class="mx-auto max-w-screen-lg">
+                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+                        <!-- Kolom kiri: Logo & Identitas -->
+                        <div class="flex flex-col justify-between mb-6 lg:mb-0" data-aos="fade-right"
+                            data-aos-duration="1000" data-aos-delay="200">
+                            <div class="flex flex-col items-center">
+                                <span class="self-center text-3xl lg:text-5xl font-bold whitespace-nowrap text-white">
+                                    <span class="text-[#008CFF]">AJAH</span> CORP
+                                </span>
+                                <span class="lg:text-xl text-white mt-2 whitespace-nowrap">ANYTHING AND
+                                    EVERYTHING</span>
+                            </div>
+                            <span class="text-xs font-bold text-white mt-4 lg:mt-auto text-center">
+                                ©Copyright. <br> All rights reserved
+                            </span>
+                        </div>
+
+                        <!-- Kolom tengah: SOLUTIONS & USE CASES -->
+                        <div class="grid grid-cols-2 gap-4" data-aos="fade-up" data-aos-duration="1000"
+                            data-aos-delay="400">
+                            <div>
+                                <h2 class="mb-3 text-sm font-semibold text-[#A1CDFF] uppercase">SOLUTIONS</h2>
+                                <ul class="text-gray-400">
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Explainable
+                                            AI</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">ML
+                                            Monitoring</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h2 class="mb-3 text-sm font-semibold text-[#A1CDFF] uppercase">USE CASES</h2>
+                                <ul class="text-gray-400">
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Fraud</a>
+                                    </li>
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Churn
+                                            detection</a>
+                                    </li>
+                                    <li>
+                                        <a href="#"
+                                            class="hover:text-[#00ffff] transition-all duration-300">Underwriting</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Kolom kanan: RESOURCES & COMPANY -->
+                        <div class="grid grid-cols-2 gap-4" data-aos="fade-left" data-aos-duration="1000"
+                            data-aos-delay="600">
+                            <div>
+                                <h2 class="mb-3 text-sm font-semibold text-[#A1CDFF] uppercase">RESOURCES</h2>
+                                <ul class="text-gray-400">
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Resource
+                                            Hub</a>
+                                    </li>
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Blog</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Learn
+                                            More</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h2 class="mb-3 text-sm font-semibold text-[#A1CDFF] uppercase">COMPANY</h2>
+                                <ul class="text-gray-400">
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">About
+                                            Us</a>
+                                    </li>
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Careers</a>
+                                    </li>
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Events</a>
+                                    </li>
+                                    <li class="mb-2">
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Contact
+                                            Us</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="hover:text-[#00ffff] transition-all duration-300">Privacy
+                                            Policy</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll to top button -->
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="opacity-0 invisible fixed bottom-10 right-12 p-[1px] bg-gradient-to-r from-[#0077FF] to-[#3600B2] animate-gradient-x rounded-full group transition-all duration-300"
+            id="scrollToTopBtn"
+            title="Scroll to top">
+            <div class="bg-gradient-to-b from-[#000B29] to-[#00040F] p-3 rounded-full">
+                <svg class="w-6 h-6 text-[#A1CDFF] group-hover:text-[#00ffff] transition-all duration-300 animate-float-arrow" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18">
+                    </path>
+                </svg>
+            </div>
+        </button>
+    </footer>
+
+    <script src="https://unpkg.com/flowbite@1.4.7/dist/flowbite.js"></script>
+    <script>
+        document.querySelectorAll('.service-text').forEach(text => {
+            const isMobile = window.innerWidth < 768;
+
+            // Handle click for mobile
+            text.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    const parentCard = text.closest('.relative');
+                    const allCards = document.querySelectorAll('.relative');
+
+                    allCards.forEach(card => {
+                        if (card !== parentCard) {
+                            card.querySelector('.service-text').classList.add('line-clamp-3');
+                        }
+                    });
+
+                    text.classList.toggle('line-clamp-3');
+                }
+            });
+
+            // Handle hover for mobile
+            if (isMobile) {
+                text.addEventListener('touchstart', () => {
+                    text.classList.remove('line-clamp-3');
+                });
+                text.addEventListener('touchend', () => {
+                    text.classList.add('line-clamp-3');
+                });
+            }
+        });
+
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            mirror: false,
+        });
+
+        // Add scroll to top button functionality
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        const homeSection = document.getElementById('home');
+
+        window.addEventListener('scroll', () => {
+            const homeSectionBottom = homeSection.offsetTop + homeSection.offsetHeight;
+            
+            if (window.scrollY >= homeSectionBottom) {
+                scrollToTopBtn.style.opacity = "1";
+                scrollToTopBtn.style.visibility = "visible";
+                scrollToTopBtn.style.transform = "translateY(0)";
+            } else {
+                scrollToTopBtn.style.opacity = "0";
+                scrollToTopBtn.style.visibility = "hidden";
+                scrollToTopBtn.style.transform = "translateY(20px)";
+            }
+        });
+    </script>
+</body>
+
+</html>
